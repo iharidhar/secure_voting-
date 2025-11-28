@@ -1,73 +1,106 @@
-# Welcome to your Lovable project
+# Secure Ballot
 
-## Project info
+A secure and modern voting application built with React, TypeScript, and shadcn-ui. This application provides a robust platform for conducting secure online voting with a focus on user experience and security.
 
-**URL**: https://lovable.dev/projects/9252fa24-b31c-4d0c-b50c-ab88a28c3841
+## 🚀 Features
 
-## How can I edit this code?
+- **Secure Authentication** - Built-in authentication system
+- **Modern UI** - Clean and responsive interface using shadcn-ui components
+- **Real-time Updates** - Live voting results and updates
+- **Type Safety** - Built with TypeScript for better developer experience
+- **Theming** - Support for light and dark modes
+- **Form Handling** - Robust form management with react-hook-form and zod validation
 
-There are several ways of editing your application.
+## 🛠️ Tech Stack
 
-**Use Lovable**
+- **Frontend Framework**: React 18
+- **Build Tool**: Vite
+- **Styling**: Tailwind CSS with shadcn/ui components
+- **State Management**: React Query
+- **Form Handling**: React Hook Form with Zod validation
+- **Routing**: React Router v6
+- **Icons**: Lucide React
+- **UI Components**: Radix UI Primitives
+- **Animations**: Framer Motion
+- **Notifications**: Sonner
+- **Date Handling**: date-fns
+- **Charts**: Recharts
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/9252fa24-b31c-4d0c-b50c-ab88a28c3841) and start prompting.
+## 📦 Prerequisites
 
-Changes made via Lovable will be committed automatically to this repo.
+- Node.js (v16 or later)
+- npm (v8 or later) or yarn
+- Git
 
-**Use your preferred IDE**
+## 🚀 Getting Started
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd secure-ballot
+   ```
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+2. **Install dependencies**
+   ```bash
+   npm install
+   # or
+   yarn
+   ```
 
-Follow these steps:
+3. **Start the development server**
+   ```bash
+   npm run dev
+   # or
+   yarn dev
+   ```
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+4. **Open in browser**
+   The application will be available at `http://localhost:5173`
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## 🏗️ Project Structure
 
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```
+src/
+├── components/     # Reusable UI components
+├── hooks/         # Custom React hooks
+├── lib/           # Utility functions and configurations
+├── pages/         # Application pages/routes
+├── App.tsx        # Main application component
+└── main.tsx       # Application entry point
 ```
 
-**Edit a file directly in GitHub**
+## 🛠 Available Scripts
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+- `npm run dev` - Start the development server
+- `npm run build` - Build the application for production
+- `npm run preview` - Preview the production build locally
+- `npm run lint` - Run ESLint for code quality checks
 
-**Use GitHub Codespaces**
+## 🔒 Environment Variables
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+Create a `.env` file in the root directory and add the following variables:
 
-## What technologies are used for this project?
+```env
+VITE_API_BASE_URL=your_api_url_here
+# Add other environment variables as needed
+```
 
-This project is built with:
+## 🤝 Contributing
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Contributions are welcome! Please follow these steps:
 
-## How can I deploy this project?
+1. Fork the repository
+2. Create a new branch for your feature (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-Simply open [Lovable](https://lovable.dev/projects/9252fa24-b31c-4d0c-b50c-ab88a28c3841) and click on Share -> Publish.
+## 📄 License
 
-## Can I connect a custom domain to my Lovable project?
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-Yes, you can!
+## 🙏 Acknowledgments
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+- [shadcn/ui](https://ui.shadcn.com/) for the amazing component library
+- [Vite](https://vitejs.dev/) for the fast development experience
+- [Tailwind CSS](https://tailwindcss.com/) for the utility-first CSS framework

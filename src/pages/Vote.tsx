@@ -1,14 +1,15 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { Vote as VoteIcon, Fingerprint, CheckCircle2, Printer, ArrowLeft } from "lucide-react";
+import { Vote as VoteIcon, Fingerprint, CheckCircle2, Printer, ArrowLeft, UserCheck, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getVoter, hasVoted, addToVotedList, loadBlockchain, saveBlockchain, hashBiometric } from "@/lib/storage";
 import { encryptVote, generateUniqueId } from "@/lib/blockchain";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import VoterIdScanner from "@/components/VoterIdScanner";
 
 const candidates = [
   { id: "CAND001", name: "Candidate A", party: "Party Alpha" },
@@ -19,35 +20,40 @@ const candidates = [
 
 const VotePage = () => {
   const [step, setStep] = useState<'id' | 'biometric' | 'ballot' | 'receipt'>('id');
-  const [voterId, setVoterId] = useState('');
+  const [voterId, setVoterId] = useState('VOTER0001');
   const [biometric, setBiometric] = useState('');
   const [selectedCandidate, setSelectedCandidate] = useState('');
   const [uniqueId, setUniqueId] = useState('');
   const [serialNumber, setSerialNumber] = useState('');
 
+
   const handleIdSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
-    const voter = getVoter(voterId.trim().toUpperCase());
+    verifyVoterId(voterId);
+  };
+
+  const verifyVoterId = (id: string) => {
+    const voter = getVoter(id.trim().toUpperCase());
     if (!voter) {
       toast.error("Invalid Voter ID", {
         description: "This voter ID is not registered in the system."
       });
-      return;
+      return false;
     }
 
-    const votedRecord = hasVoted(voterId.trim().toUpperCase());
+    const votedRecord = hasVoted(id.trim().toUpperCase());
     if (votedRecord) {
       toast.error("Already Voted", {
         description: `This voter already cast their vote on ${new Date(votedRecord.timestamp).toLocaleString()}`
       });
-      return;
+      return false;
     }
 
     toast.success("Voter ID Verified", {
       description: "Please proceed to biometric verification."
     });
     setStep('biometric');
+    return true;
   };
 
   const handleBiometricSubmit = (e: React.FormEvent) => {
@@ -120,7 +126,7 @@ const VotePage = () => {
 
   const handleNewVote = () => {
     setStep('id');
-    setVoterId('');
+    setVoterId('VOTER0001');
     setBiometric('');
     setSelectedCandidate('');
     setUniqueId('');
@@ -129,48 +135,56 @@ const VotePage = () => {
 
   return (
     <div className="min-h-screen bg-background p-4">
-      <div className="container mx-auto max-w-2xl">
-        <div className="mb-6">
+      <div className="container mx-auto max-w-3xl">
+        <div className="mb-8">
           <Link to="/">
-            <Button variant="outline" size="sm">
-              <ArrowLeft className="mr-2 h-4 w-4" />
+            <Button variant="outline" size="sm" className="text-base">
+              <ArrowLeft className="mr-2 h-5 w-5" />
               Back to Home
             </Button>
           </Link>
         </div>
 
-        <Card>
-          <CardHeader>
-            <div className="flex items-center gap-3">
-              <div className="h-12 w-12 rounded-lg bg-primary flex items-center justify-center">
-                <VoteIcon className="h-7 w-7 text-primary-foreground" />
+        <Card className="bg-gradient-to-br from-background to-muted/10 border-primary/30 shadow-xl">
+          <CardHeader className="border-b border-primary/20">
+            <div className="flex items-center gap-4">
+              <div className="p-3 rounded-full bg-primary/10">
+                <VoteIcon className="h-8 w-8 text-primary" />
               </div>
               <div>
-                <CardTitle className="text-2xl">Cast Your Vote</CardTitle>
-                <CardDescription>Secure voting with biometric verification</CardDescription>
+                <CardTitle className="text-3xl font-bold text-foreground">Cast Your Vote</CardTitle>
+                <CardDescription className="text-base">Secure voting with biometric verification</CardDescription>
               </div>
             </div>
           </CardHeader>
           <CardContent>
             {step === 'id' && (
-              <form onSubmit={handleIdSubmit} className="space-y-4">
-                <div>
-                  <Label htmlFor="voterId">Voter ID</Label>
-                  <Input
-                    id="voterId"
-                    placeholder="Enter your Voter ID (e.g., VOTER0001)"
-                    value={voterId}
-                    onChange={(e) => setVoterId(e.target.value)}
-                    required
-                  />
-                  <p className="text-xs text-muted-foreground mt-1">
-                    Demo: Use VOTER0001 to VOTER0020
-                  </p>
-                </div>
-                <Button type="submit" className="w-full">
-                  Verify Voter ID
-                </Button>
-              </form>
+              <div className="max-w-2xl mx-auto space-y-8">
+                <form onSubmit={handleIdSubmit} className="space-y-6 bg-white/50 dark:bg-background/50 p-6 rounded-xl border border-border/50">
+                  <div className="space-y-2">
+                    <Label htmlFor="voterId" className="text-base font-medium">Voter ID</Label>
+                    <Input
+                      id="voterId"
+                      placeholder="Enter your Voter ID (e.g., VOTER0001)"
+                      value={voterId}
+                      onChange={(e) => setVoterId(e.target.value)}
+                      required
+                      autoFocus
+                      className="h-12 text-base py-2 px-4"
+                    />
+                    <p className="text-sm text-muted-foreground mt-2">
+                      Demo: Use VOTER0001 to VOTER0020
+                    </p>
+                  </div>
+                  <Button 
+                    type="submit" 
+                    className="w-full h-12 text-base font-medium bg-primary hover:bg-primary/90 transition-colors"
+                  >
+                    Verify Voter ID
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+                </form>
+              </div>
             )}
 
             {step === 'biometric' && (
